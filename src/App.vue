@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import QuizView from './views/QuizView.vue'
 </script>
 
 <template>
-    Hello Vue
+    <QuizView />
 </template>
