@@ -3,13 +3,13 @@ type AnswerProps = {
     text: string,
     disabled?: boolean,
     isSelected?: boolean
-}
+};
 
-defineProps<AnswerProps>()
+defineProps<AnswerProps>();
 
 const emit = defineEmits<{
-    (event: 'select', value: string): void
-}>()
+    (event: 'select', value: string): void;
+}>();
 </script>
 
 <template>

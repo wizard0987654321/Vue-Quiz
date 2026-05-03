@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import Question from '../components/Question.vue'
-import Answer from '../components/Answer.vue'
-import { ref } from 'vue'
-import {questions} from '../data/questions'
+import Question from '../components/Question.vue';
+import Answer from '../components/Answer.vue';
+import { ref } from 'vue';
+import { questions, type AnswerOption } from '../data/questions';
 
-const selectedAnswers = ref<(string | null)[]>(questions.map(() => null))
-const submitted = ref(false)
+const selectedAnswers = ref<(AnswerOption | null)[]>(questions.map(() => null));
+const submitted = ref(false);
 
 const handleSubmit = () => {
     submitted.value = true;
-}
+};
 
 </script>
 
@@ -20,19 +20,19 @@ const handleSubmit = () => {
                 <Question :text="item.questionText" />
                 <div class="flex flex-col gap-2 mt-4">
                     <Answer v-for="answer in item.answers"
-                    :key="answer"
-                    :text="answer"
-                    :isSelected="selectedAnswers[index] === answer"
+                    :key="answer.text"
+                    :text="answer.text"
+                    :isSelected="selectedAnswers[index]?.text === answer.text"
                     :disabled="selectedAnswers[index] !== null"
-                    @select ="selectedAnswers[index] = $event" 
+                    @select="selectedAnswers[index] = answer" 
                     />
                 </div>
                 <p
                     v-if="submitted"
                     class="mt-4 text-sm font-semibold"
-                    :class="selectedAnswers[index] === item.correctAnswer ? 'text-green-500' : 'text-red-500'"
+                    :class="selectedAnswers[index]?.isCorrect ? 'text-green-500' : 'text-red-500'"
                 >
-                    {{ selectedAnswers[index] === item.correctAnswer ? 'richtig' : 'falsch' }}
+                    {{ selectedAnswers[index]?.isCorrect ? 'richtig' : 'falsch' }}
                 </p>
             </div>
         </div>
@@ -41,7 +41,7 @@ const handleSubmit = () => {
             Submit
         </button>
         <p v-if="submitted" class="mt-4 text-lg font-semibold">
-            You scored {{ selectedAnswers.filter((answer, index) => answer === questions[index].correctAnswer).length }} out of {{ questions.length }}
+            You scored {{ selectedAnswers.filter((answer) => answer?.isCorrect).length }} out of {{ questions.length }}
         </p>
     </main>
 </template>

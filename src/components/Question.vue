@@ -1,9 +1,9 @@
 <script setup lang="ts">
     type QuestionProps = {
         text: string
-    }
+    };
 
-    defineProps<QuestionProps>()
+    defineProps<QuestionProps>();
 </script>
 
 <template>
